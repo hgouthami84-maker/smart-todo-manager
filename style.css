@@ -1,0 +1,179 @@
+/* ============================================================
+   style.css
+   OWNER: Person 4
+   Paired with person4-darkmode.js
+   ============================================================ */
+
+
+
+body {:root {
+  --bg: #f4f6f8;
+  --card-bg: #ffffff;
+  --text: #1a1a1a;
+  --muted: #6b7280;
+  --border: #e2e5e9;
+  --accent: #4f46e5;
+  --high: #ef4444;
+  --medium: #f59e0b;
+  --low: #10b981;
+  --overdue: #fee2e2;
+}
+
+body.dark-mode {
+  --bg: #121417;
+  --card-bg: #1e2127;
+  --text: #f1f1f1;
+  --muted: #9ca3af;
+  --border: #2e323a;
+  --accent: #818cf8;
+  --overdue: #3a1f1f;
+}
+
+* { box-sizing: border-box; }
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  transition: background 0.25s, color 0.25s;
+}
+
+.app-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: var(--card-bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.app-header h1 { margin: 0; font-size: 1.4rem; }
+
+#themeToggle {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.task-form-section, .controls-section {
+  max-width: 700px;
+  margin: 1.5rem auto;
+  padding: 0 1rem;
+}
+
+#taskForm {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  background: var(--card-bg);
+  padding: 1rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+#taskForm input, #taskForm textarea, #taskForm select {
+  flex: 1 1 100%;
+  padding: 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: var(--bg);
+  color: var(--text);
+}
+
+#taskForm button {
+  padding: 0.6rem 1.2rem;
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.controls-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-list {
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  padding: 0 1rem;
+  display: grid;
+  gap: 1rem;
+}
+
+.task-card {
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 1rem;
+}
+
+.task-card.overdue {
+  background: var(--overdue);
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.task-header h3 { margin: 0; }
+
+.task-desc {
+  color: var(--muted);
+  margin: 0.4rem 0;
+}
+
+.priority-badge {
+  font-size: 0.75rem;
+  font-weight: bold;
+  padding: 0.2rem 0.6rem;
+  border-radius: 12px;
+  color: #fff;
+}
+.priority-badge.high { background: var(--high); }
+.priority-badge.medium { background: var(--medium); }
+.priority-badge.low { background: var(--low); }
+
+.due-date { font-size: 0.85rem; color: var(--muted); margin: 0.3rem 0; }
+.overdue-text { color: var(--high); font-weight: bold; }
+.due-today-text { color: var(--medium); font-weight: bold; }
+
+.progress-section { margin: 0.6rem 0; }
+.progress-row { display: flex; align-items: center; gap: 0.5rem; }
+.progress-value { font-size: 0.8rem; color: var(--muted); width: 40px; }
+
+.progress-bar-track {
+  width: 100%;
+  height: 8px;
+  background: var(--border);
+  border-radius: 4px;
+  overflow: hidden;
+  margin-top: 0.3rem;
+}
+.progress-bar-fill {
+  height: 100%;
+  background: var(--accent);
+  transition: width 0.2s;
+}
+
+.task-actions { margin-top: 0.6rem; display: flex; gap: 0.5rem; }
+.task-actions button {
+  background: var(--bg);
+  border: 1px solid var(--border);
+  color: var(--text);
+  padding: 0.4rem 0.8rem;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.empty-msg { text-align: center; color: var(--muted); }
+
+@media (max-width: 600px) {
+  .controls-section { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+}

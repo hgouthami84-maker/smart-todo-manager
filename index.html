@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart To-Do & Productivity Manager</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="app-header">
+    <h1>Smart To-Do & Productivity Manager</h1>
+    <button id="darkModeToggle" class="toggle-btn">🌙 Dark Mode</button>
+  </header>
+
+  <main class="container">
+
+    <!-- Add Task Form -->
+    <section class="task-form-section">
+      <h2>Add New Task</h2>
+      <form id="taskForm">
+        <input type="text" id="taskTitle" placeholder="Task title" required>
+        <textarea id="taskDesc" placeholder="Task description (optional)"></textarea>
+
+        <div class="form-row">
+          <label for="taskPriority">Priority</label>
+          <select id="taskPriority">
+            <option value="high">High</option>
+            <option value="medium" selected>Medium</option>
+            <option value="low">Low</option>
+          </select>
+        </div>
+
+        <div class="form-row">
+          <label for="taskDueDate">Due Date</label>
+          <input type="date" id="taskDueDate" required>
+        </div>
+
+        <button type="submit" class="add-btn">Add Task</button>
+      </form>
+    </section>
+
+    <!-- Progress Tracking -->
+    <section class="progress-section">
+      <h2>Progress Tracker</h2>
+      <div class="progress-bar-container">
+        <div id="progressBar" class="progress-bar"></div>
+      </div>
+      <p id="progressText">0 of 0 tasks completed</p>
+    </section>
+
+    <!-- Filters -->
+    <section class="filter-section">
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="pending">Pending</button>
+      <button class="filter-btn" data-filter="completed">Completed</button>
+      <button class="filter-btn" data-filter="high">High Priority</button>
+      <button class="filter-btn" data-filter="overdue">Overdue</button>
+    </section>
+
+    <!-- Task List -->
+    <section class="task-list-section">
+      <h2>Your Tasks</h2>
+      <ul id="taskList" class="task-list"></ul>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <p>Smart To-Do & Productivity Manager &copy; 2026</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
